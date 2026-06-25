@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="What lies beyond"
-run/main_scene="uid://c7p0ql43d74aq"
+run/main_scene="uid://dhk4717vgf1bc"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://Assets/icon.svg"
 

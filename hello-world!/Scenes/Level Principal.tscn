@@ -3634,14 +3634,14 @@ position = Vector2(1938, 512)
 [node name="Powerup" parent="Mapa/OBJECTS" unique_id=557679203 instance=ExtResource("14_bp6wk")]
 position = Vector2(685, 600)
 
+[node name="PosicaoInicial" type="Marker2D" parent="Mapa" unique_id=1845422677]
+position = Vector2(585, 630)
+
+[node name="HUD" parent="Mapa" unique_id=1096958425 instance=ExtResource("16_lj73e")]
+
 [node name="GameManager" type="Node2D" parent="." unique_id=1336508897]
 position = Vector2(1938, 512)
 script = ExtResource("15_qykgj")
-
-[node name="PosicaoInicial" type="Marker2D" parent="." unique_id=1992349387]
-position = Vector2(583, 620)
-
-[node name="HUD" parent="." unique_id=1096958425 instance=ExtResource("16_lj73e")]
 
 [connection signal="body_entered" from="Mapa/OBJECTS/Portas/Level1TP" to="Mapa/OBJECTS/Portas/Level1TP" method="_on_body_entered"]
 [connection signal="body_entered" from="Mapa/OBJECTS/Portas/Level2TP" to="Mapa/OBJECTS/Portas/Level2TP" method="_on_body_entered"]

@@ -7,4 +7,4 @@ func _on_body_entered(body):
 		var next_level_number = current_scene_file.to_int() + 1
 
 		var next_level_path = "" + str(next_level_number) + ".tscn"
-		get_tree().change_scene_to_file("res://Scenes/Level Principal.tscn")
+		get_tree().change_scene_to_file("res://Scenes/level_1.tscn")
