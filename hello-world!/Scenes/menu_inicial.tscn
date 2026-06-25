@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dhk4717vgf1bc"]
+
+[ext_resource type="Script" uid="uid://d3yx8b2n7olr7" path="res://Scripts/menuInicial.gd" id="1_e8awb"]
+[ext_resource type="Texture2D" uid="uid://bqsm73ub2nnqb" path="res://Assets/Cidade Futuristica/city 3/9.png" id="2_u2tln"]
+[ext_resource type="FontFile" uid="uid://gu67x628yofl" path="res://Assets/Fonte/minecraft/Minecraft/Minecraft-Italic.otf" id="3_3xty2"]
+[ext_resource type="FontFile" uid="uid://cxdcwy7hofelu" path="res://Assets/Fonte/minecraft/Minecraft/Minecraft-Regular.otf" id="4_7o34l"]
+[ext_resource type="Texture2D" uid="uid://bhttaaf76ufob" path="res://Assets/moon/3 background/2.png" id="5_76ik2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nomoh"]
+font = ExtResource("3_3xty2")
+font_size = 40
+font_color = Color(0.58166873, 0.00093585433, 0.7001438, 1)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dlygv"]
+bg_color = Color(0.31010622, 0.17124826, 0.25597614, 1)
+corner_radius_top_left = 70
+corner_radius_top_right = 70
+corner_radius_bottom_right = 70
+corner_radius_bottom_left = 70
+corner_detail = 20
+
+[node name="MenuInicial" type="Control" unique_id=1314301759]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e8awb")
+
+[node name="GameBackground" type="TextureRect" parent="." unique_id=280147378]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.002
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1131.0
+offset_top = -255.296
+offset_right = 1173.0
+offset_bottom = 718.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_u2tln")
+stretch_mode = 1
+
+[node name="TituloJogoLabel" type="Label" parent="." unique_id=799042561]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -155.0
+offset_top = -112.0
+offset_right = 189.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.6682052, 0.60695386, 0.90712214, 1)
+theme_override_font_sizes/font_size = 30
+text = "What Lies Beyond
+"
+label_settings = SubResource("LabelSettings_nomoh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JogarButton" type="Button" parent="." unique_id=1828567583]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -111.0
+offset_top = 336.0
+offset_right = 131.0
+offset_bottom = 453.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_7o34l")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_dlygv")
+text = "Jogar"
+icon = ExtResource("5_76ik2")
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="pressed" from="JogarButton" to="." method="_on_jogar_button_pressed"]

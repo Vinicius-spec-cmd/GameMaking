@@ -1,10 +1,14 @@
 extends CharacterBody2D
 
-
-const SPEED = 300.0
+var SPEED = 320.0
 const JUMP_VELOCITY = -300.00
-@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+var SPEED_BOOST = 800.0    
+const BOOST_DURATION = 5.0
+var boosted = false
 
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var posicao_inicial: Marker2D = $"../PosicaoInicial"
+@onready var hud: CanvasLayer = $"../HUD"
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -41,16 +45,56 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-# Arquivo: player.gd
+
+func tomar_dano(dano:int) -> void:
+	GameManager.vidas -= dano
+	if GameManager.vidas <= 0:
+		# ao invés de printar "Game Over" no Output, 
+		# levaremos para a cena de Game Over
+		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
+	else:
+		respawn()
+	hud.atualizar_vidas()
+
+func respawn() -> void:
+	position = posicao_inicial.position
+
+
+
+
+
+func apply_speed_boost():
+	if boosted:
+		boosted = true
+		SPEED = SPEED_BOOST
+		await get_tree().create_timer(BOOST_DURATION).timeout
+		boosted = false
+		return 
+		
+
+
+
+func _on_powerup_speed_speed_collected(body: Variant) -> void:
+	if body.has_method("apply_speed_boost"):
+		body.apply_speed_boost()
+
+
 
 func die():
-	# get_tree() — acessa o SceneTree, que é o gerenciador geral do jogo. 
-	# É por ele que você controla cenas, pausa o jogo, fecha o jogo, etc.
-	
-	# .reload_current_scene() — reinicia a cena atual do zero, como se 
-	# você tivesse fechado e reaberto ela.
-	get_tree().reload_current_scene()
+	tomar_dano(1)
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+
+
+func _on_tpmainland_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+
+
+func _on_powerup_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+
+
+func _on_powerup_speed_collected(body: Variant) -> void:
 	pass # Replace with function body.

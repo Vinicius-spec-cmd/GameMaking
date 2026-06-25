@@ -15,6 +15,10 @@ run/main_scene="uid://c7p0ql43d74aq"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://Assets/icon.svg"
 
+[autoload]
+
+GameManager="*uid://7hxwqh2fpkgp"
+
 [input]
 
 jump={

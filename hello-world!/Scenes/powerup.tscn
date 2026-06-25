@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dqyuw2a0mknk7"]
+
+[ext_resource type="Script" uid="uid://dwjvo2a140o4w" path="res://Scripts/powerup.gd" id="1_dkaad"]
+[ext_resource type="Texture2D" uid="uid://d1ygd0ctlm6qq" path="res://Assets/energy-drink_12690481.png" id="2_f1g1t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n12hl"]
+size = Vector2(16, 24)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_duid1"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 98, 0)
+scale_min = 2.0
+scale_max = 4.0
+color = Color(1, 0.84313726, 0, 1)
+
+[node name="Powerup" type="Area2D" unique_id=557679203]
+script = ExtResource("1_dkaad")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=450717577]
+position = Vector2(-1, 0.9999962)
+shape = SubResource("RectangleShape2D_n12hl")
+metadata/_edit_group_ = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1308591994]
+emitting = false
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_duid1")
+metadata/_edit_group_ = true
+
+[node name="EnergyDrink" type="Sprite2D" parent="." unique_id=26949586]
+position = Vector2(-0.9999981, 1.0000019)
+scale = Vector2(0.09374999, 0.09374999)
+texture = ExtResource("2_f1g1t")
+metadata/_edit_group_ = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

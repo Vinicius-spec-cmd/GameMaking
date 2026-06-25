@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cqwtowxtaatgy"]
+
+[ext_resource type="Script" uid="uid://bgb5d4sfwyj4p" path="res://Scripts/hud.gd" id="1_fccik"]
+[ext_resource type="FontFile" uid="uid://gu67x628yofl" path="res://Assets/Fonte/minecraft/Minecraft/Minecraft-Italic.otf" id="2_bjfho"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_64ctp"]
+font = ExtResource("2_bjfho")
+font_size = 30
+font_color = Color(0.94337887, 0.75903577, 0.8478109, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1096958425]
+script = ExtResource("1_fccik")
+
+[node name="Control" type="Control" parent="." unique_id=1826138828]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthLabel" type="Label" parent="Control" unique_id=1814002788]
+layout_mode = 0
+offset_left = 970.0
+offset_top = 60.0
+offset_right = 1054.0
+offset_bottom = 123.0
+text = "Vidas:
+"
+label_settings = SubResource("LabelSettings_64ctp")
